@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070a14"/>
+      <stop offset="55%" stop-color="#0b0e1b"/>
+      <stop offset="100%" stop-color="#11172a"/>
+    </linearGradient>
+
+    <!-- Accent Glow Gradients -->
+    <radialGradient id="lime-glow" cx="82%" cy="28%" r="42%">
+      <stop offset="0%" stop-color="#E3EF4F" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#E3EF4F" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#E3EF4F" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="cyan-glow" cx="18%" cy="78%" r="40%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#38BDF8" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="scan-beam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E3EF4F" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#E3EF4F" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E3EF4F"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Technical Schematic Grid Pattern -->
+    <pattern id="cv-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.75" stroke-opacity="0.55"/>
+      <circle cx="0" cy="0" r="1.2" fill="#38BDF8" fill-opacity="0.35"/>
+    </pattern>
+
+    <clipPath id="card-clip">
+      <rect x="2" y="2" width="1196" height="316" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .title {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .sans {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      70% { transform: scale(1.65); opacity: 0; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    @keyframes scanVertical {
+      0% { transform: translateY(-20px); opacity: 0; }
+      12% { opacity: 0.8; }
+      88% { opacity: 0.8; }
+      100% { transform: translateY(320px); opacity: 0; }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    .float-node {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+    .scan-line {
+      animation: scanVertical 6s ease-in-out infinite;
+    }
+    .dash-flow {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 3.5s linear infinite;
+    }
+    .pulse-dot {
+      transform-origin: 83px 66px;
+      animation: pulseRing 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+    }
+  </style>
+
+  <!-- Main Card Frame -->
+  <g clip-path="url(#card-clip)">
+    <rect x="0" y="0" width="1200" height="320" fill="url(#bg-grad)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#cv-grid)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#lime-glow)"/>
+    <rect x="0" y="0" width="1200" height="320" fill="url(#cyan-glow)"/>
+
+    <!-- Subtle Vertical CV Scanline -->
+    <g class="scan-line">
+      <rect x="0" y="0" width="1200" height="2" fill="url(#accent-line)" opacity="0.35"/>
+      <rect x="0" y="-14" width="1200" height="16" fill="url(#scan-beam)" opacity="0.16"/>
+    </g>
+
+    <!-- Corner HUD Brackets -->
+    <path d="M 28 46 L 28 24 L 50 24" stroke="#E3EF4F" stroke-width="2" stroke-opacity="0.7" stroke-linecap="round"/>
+    <path d="M 1150 24 L 1172 24 L 1172 46" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.7" stroke-linecap="round"/>
+    <path d="M 28 274 L 28 296 L 50 296" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.5" stroke-linecap="round"/>
+    <path d="M 1150 296 L 1172 296 L 1172 274" stroke="#E3EF4F" stroke-width="2" stroke-opacity="0.7" stroke-linecap="round"/>
+
+    <!-- Top Status Pill -->
+    <rect x="64" y="48" width="332" height="36" rx="18" fill="#13192e" stroke="#293556" stroke-width="1.2"/>
+    <circle cx="83" cy="66" r="5" fill="#E3EF4F" class="pulse-dot"/>
+    <circle cx="83" cy="66" r="4" fill="#E3EF4F"/>
+    <text x="98" y="70" fill="#E2E8F0" font-size="12" font-weight="600" class="mono">
+      CV &amp; APPLIED ML • SRM UNIVERSITY AP
+    </text>
+
+    <!-- Main Name & Subtitle -->
+    <text x="64" y="142" fill="#F8FAFC" font-size="50" class="title">
+      Karthikeya <tspan fill="#E3EF4F">Kondaveeti</tspan>
+    </text>
+
+    <text x="64" y="182" fill="#94A3B8" font-size="20" font-weight="500" class="sans">
+      Applied Machine Learning, Computer Vision &amp; Full-Stack Engineer
+    </text>
+
+    <!-- Highlight Accent Bar -->
+    <rect x="64" y="206" width="160" height="3" rx="1.5" fill="url(#accent-line)"/>
+
+    <!-- Clean Quick Telemetry Tags -->
+    <g transform="translate(64, 232)">
+      <rect x="0" y="0" width="166" height="34" rx="8" fill="#11172b" stroke="#253252" stroke-width="1"/>
+      <text x="14" y="21" fill="#38BDF8" font-size="12" font-weight="600" class="mono">▸ PyTorch &amp; Vision</text>
+
+      <rect x="178" y="0" width="168" height="34" rx="8" fill="#11172b" stroke="#253252" stroke-width="1"/>
+      <text x="192" y="21" fill="#E3EF4F" font-size="12" font-weight="600" class="mono">▸ Multimodal RAG</text>
+
+      <rect x="358" y="0" width="176" height="34" rx="8" fill="#11172b" stroke="#253252" stroke-width="1"/>
+      <text x="372" y="21" fill="#C084FC" font-size="12" font-weight="600" class="mono">▸ Full-Stack MERN</text>
+
+      <rect x="546" y="0" width="164" height="34" rx="8" fill="#11172b" stroke="#253252" stroke-width="1"/>
+      <text x="560" y="21" fill="#34D399" font-size="12" font-weight="600" class="mono">▸ MS CS / ML 2027</text>
+    </g>
+
+    <!-- Right-Side Animated CV / Neural Mesh Schematic -->
+    <g transform="translate(835, 42)" class="float-node">
+      <!-- Outer Detection Bounding Box -->
+      <rect x="18" y="14" width="290" height="206" rx="14" fill="#0d1224" fill-opacity="0.72" stroke="#233050" stroke-width="1.2"/>
+
+      <!-- Detection Corner Ticks -->
+      <path d="M 18 38 L 18 14 L 42 14" stroke="#E3EF4F" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 284 14 L 308 14 L 308 38" stroke="#E3EF4F" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 18 196 L 18 220 L 42 220" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 284 220 L 308 220 L 308 196" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Bounding Box Label -->
+      <rect x="30" y="26" width="144" height="22" rx="5" fill="#E3EF4F"/>
+      <text x="38" y="41" fill="#0b0e1b" font-size="11" font-weight="800" class="mono">OBJ: BUILDER [0.99]</text>
+
+      <!-- Animated Neural Graph Connections -->
+      <line x1="72" y1="95" x2="162" y2="75" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.55" class="dash-flow"/>
+      <line x1="72" y1="95" x2="162" y2="128" stroke="#E3EF4F" stroke-width="1.5" stroke-opacity="0.55" class="dash-flow"/>
+      <line x1="72" y1="158" x2="162" y2="128" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.55" class="dash-flow"/>
+      <line x1="72" y1="158" x2="162" y2="178" stroke="#C084FC" stroke-width="1.5" stroke-opacity="0.55" class="dash-flow"/>
+
+      <line x1="162" y1="75" x2="254" y2="104" stroke="#E3EF4F" stroke-width="1.5" stroke-opacity="0.65" class="dash-flow"/>
+      <line x1="162" y1="128" x2="254" y2="104" stroke="#38BDF8" stroke-width="1.5" stroke-opacity="0.65" class="dash-flow"/>
+      <line x1="162" y1="128" x2="254" y2="156" stroke="#E3EF4F" stroke-width="1.5" stroke-opacity="0.65" class="dash-flow"/>
+      <line x1="162" y1="178" x2="254" y2="156" stroke="#C084FC" stroke-width="1.5" stroke-opacity="0.65" class="dash-flow"/>
+
+      <!-- Layer Nodes -->
+      <circle cx="72" cy="95" r="7" fill="#0b0e1b" stroke="#38BDF8" stroke-width="2.5"/>
+      <circle cx="72" cy="158" r="7" fill="#0b0e1b" stroke="#38BDF8" stroke-width="2.5"/>
+
+      <circle cx="162" cy="75" r="7" fill="#0b0e1b" stroke="#E3EF4F" stroke-width="2.5"/>
+      <circle cx="162" cy="128" r="8.5" fill="#E3EF4F" fill-opacity="0.2" stroke="#E3EF4F" stroke-width="2.5">
+        <animate attributeName="r" values="7.5;10;7.5" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="162" cy="178" r="7" fill="#0b0e1b" stroke="#C084FC" stroke-width="2.5"/>
+
+      <circle cx="254" cy="104" r="7.5" fill="#0b0e1b" stroke="#E3EF4F" stroke-width="2.5"/>
+      <circle cx="254" cy="156" r="7.5" fill="#0b0e1b" stroke="#34D399" stroke-width="2.5"/>
+
+      <!-- Bottom Telemetry Readout -->
+      <text x="32" y="204" fill="#64748B" font-size="10.5" class="mono">SAM + DEPTH • GEMINI RAG • MERN</text>
+    </g>
+  </g>
+
+  <!-- Outer Card Border -->
+  <rect x="2" y="2" width="1196" height="316" rx="18" stroke="#1e293b" stroke-width="1.5"/>
+</svg>

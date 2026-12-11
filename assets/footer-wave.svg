@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="100%" height="120" fill="none">
+  <defs>
+    <linearGradient id="wave-1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#E3EF4F" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="wave-2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E3EF4F" stop-opacity="0.14"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#E3EF4F" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="stroke-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#E3EF4F" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.1"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .mono {
+      font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+  </style>
+
+  <!-- Animated Back Wave -->
+  <path fill="url(#wave-2)">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite"
+      values="
+        M0,56 C240,18 420,92 640,56 C860,20 1020,88 1200,52 L1200,120 L0,120 Z;
+        M0,48 C220,88 460,16 680,58 C900,96 1040,24 1200,60 L1200,120 L0,120 Z;
+        M0,56 C240,18 420,92 640,56 C860,20 1020,88 1200,52 L1200,120 L0,120 Z
+      "/>
+  </path>
+
+  <!-- Animated Front Wave -->
+  <path fill="url(#wave-1)" stroke="url(#stroke-top)" stroke-width="1.5">
+    <animate attributeName="d" dur="6s" repeatCount="indefinite"
+      values="
+        M0,66 C200,32 420,96 620,64 C840,30 1010,92 1200,58 L1200,120 L0,120 Z;
+        M0,58 C220,94 440,28 660,68 C880,104 1030,36 1200,66 L1200,120 L0,120 Z;
+        M0,66 C200,32 420,96 620,64 C840,30 1010,92 1200,58 L1200,120 L0,120 Z
+      "/>
+  </path>
+
+  <!-- Centered Closing Telemetry -->
+  <text x="600" y="96" text-anchor="middle" fill="#CBD5E1" font-size="13" font-weight="600" class="mono">
+    THANKS FOR VISITING • LET&apos;S BUILD INTELLIGENT SYSTEMS TOGETHER
+  </text>
+</svg>
